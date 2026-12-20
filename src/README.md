@@ -10,10 +10,10 @@
 
 ## Build components
 
-    bash macos/src/build-agent.sh
-    bash macos/src/build-control.sh
-    bash macos/src/build-app.sh
+    bash src/build-agent.sh
+    bash src/build-control.sh
+    bash src/build-app.sh
 
-The installer builder runs all three automatically. Build and runtime requirements are documented in the parent macos/README.md and macos/packaging/README.md.
+The installer builder runs all three automatically. Build and runtime requirements are documented in the parent README.md and packaging/README.md.
 
 The XPC endpoint is intentionally limited to status and validated settings. It authenticates the active console user's effective UID and does not expose arbitrary commands, paths, preference keys, or shutdown operations. Other processes running as the same console user can make the same constrained requests; signed-app identity validation remains future work.

@@ -3,7 +3,9 @@ name: Generate macOS screenshots
 on:
   pull_request:
     paths:
-      - "**"
+      - "src/**"
+      - "packaging/**"
+      - "VERSION"
       - ".github/workflows/screenshots.yml"
   workflow_dispatch:
 

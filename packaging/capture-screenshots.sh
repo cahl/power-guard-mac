@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT="${ROOT}/artifacts/macos"
 APP="/Applications/Power Guard.app"
-PKG="${ROOT}/macos/build/PowerGuard-macOS-$(tr -d '[:space:]' < "${ROOT}/macos/VERSION" | cut -d- -f1).pkg"
+PKG="${ROOT}/build/PowerGuard-macOS-$(tr -d '[:space:]' < "${ROOT}/VERSION" | cut -d- -f1).pkg"
 
 mkdir -p "$OUT"
 [ -f "$PKG" ] || { echo "Installer package not found: $PKG" >&2; exit 1; }
@@ -44,7 +44,7 @@ sleep 2
 {
   echo "Power Guard macOS automated screenshots"
   echo "Generated: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-  echo "Version: $(tr -d '[:space:]' < "${ROOT}/macos/VERSION")"
+  echo "Version: $(tr -d '[:space:]' < "${ROOT}/VERSION")"
   echo "Capture: actual installed Power Guard menu-bar settings interface"\n  echo "Source: installed application package built in this GitHub Actions run"
   echo "Environment: disposable GitHub-hosted macOS runner"
   echo "Note: screenshots show the runner's available virtualized hardware state."

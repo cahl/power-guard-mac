@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE[0]")/../.." && pwd)"
-OUT="$ROOT/macos/build"
-VERSION="$(tr -d '[:space:]' < "$ROOT/macos/VERSION" | cut -d- -f1)"
+OUT="$ROOT/build"
+VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION" | cut -d- -f1)"
 SDK="$(xcrun --show-sdk-path)"
 APP="$OUT/Power Guard.app"
 [ "$(uname -s)" = "Darwin" ] || { echo "Build the menu-bar app on macOS." >&2; exit 1; }
@@ -13,7 +13,7 @@ trap '/bin/rm -rf "$TMP"' EXIT
 for ARCH in x86_64 arm64; do
   env -u CPATH -u C_INCLUDE_PATH -u CPLUS_INCLUDE_PATH -u OBJC_INCLUDE_PATH \
     xcrun --sdk macosx swiftc -sdk "$SDK" -parse-as-library -O -swift-version 5 -target "$ARCH-apple-macos13.0" \
-    -Xcc -I -Xcc "$SDK/usr/include" "$ROOT/macos/src/app/PowerGuardApp.swift" \
+    -Xcc -I -Xcc "$SDK/usr/include" "$ROOT/src/app/PowerGuardApp.swift" \
     -framework SwiftUI -framework AppKit -framework Foundation -o "$TMP/PowerGuard-$ARCH"
 done
 lipo -create "$TMP/PowerGuard-x86_64" "$TMP/PowerGuard-arm64" -output "$APP/Contents/MacOS/PowerGuard"
@@ -23,7 +23,7 @@ chmod 0755 "$APP/Contents/MacOS/PowerGuard"
 # Match the SDK header configuration used for the app compilation above.
 xcrun --sdk macosx swift -sdk "$SDK" \
   -Xcc -I -Xcc "$SDK/usr/include" \
-  "$ROOT/macos/src/app/generate-app-icon.swift" "$APP/Contents/Resources"
+  "$ROOT/src/app/generate-app-icon.swift" "$APP/Contents/Resources"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -40,7 +40,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
-install -m 0644 "$ROOT/macos/packaging/cloud.eth0.powerguard.gui.plist" \
+install -m 0644 "$ROOT/packaging/cloud.eth0.powerguard.gui.plist" \
   "$APP/Contents/Library/LaunchAgents/cloud.eth0.powerguard.gui.plist"
 /usr/bin/plutil -lint "$APP/Contents/Info.plist"
 /usr/bin/plutil -lint "$APP/Contents/Library/LaunchAgents/cloud.eth0.powerguard.gui.plist"

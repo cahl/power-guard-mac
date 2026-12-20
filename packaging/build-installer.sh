@@ -1,21 +1,21 @@
 #!/bin/bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE")/../.." && pwd)"
-PACKAGING="$ROOT/macos/packaging"
-OUT="$ROOT/macos/build"
+PACKAGING="$ROOT/packaging"
+OUT="$ROOT/build"
 ID="cloud.eth0.powerguard.pkg"
 [ "$(uname -s)" = "Darwin" ] || { echo "Build installer on macOS." >&2; exit 1; }
 for t in xcrun clang swiftc pkgbuild plutil ditto; do command -v "$t" >/dev/null 2>&1 || { echo "Missing tool: $t" >&2; exit 1; }; done
-VERSION="$(tr -d '[:space:]' < "$ROOT/macos/VERSION")"
+VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 PV="$(printf '%s' "$VERSION" | cut -d- -f1)"
 case "$PV" in ""|*[!0-9.]*) echo "Invalid package version: $VERSION" >&2; exit 1 ;; esac
 PKG="$OUT/PowerGuard-macOS-$PV.pkg"
 if [ "$#" -ge 1 ]; then PKG="$1"; fi
 case "$PKG" in /*) ;; *) PKG="$PWD/$PKG" ;; esac
 mkdir -p "$OUT" "$(dirname "$PKG")"
-bash "$ROOT/macos/src/build-agent.sh"
-bash "$ROOT/macos/src/build-control.sh"
-bash "$ROOT/macos/src/build-app.sh"
+bash "$ROOT/src/build-agent.sh"
+bash "$ROOT/src/build-control.sh"
+bash "$ROOT/src/build-app.sh"
 /usr/bin/plutil -lint "$PACKAGING/cloud.eth0.powerguard.agent.plist"
 /usr/bin/plutil -lint "$PACKAGING/cloud.eth0.powerguard.gui.plist"
 WORK="$(/usr/bin/mktemp -d "$OUT/package.XXXXXX")"

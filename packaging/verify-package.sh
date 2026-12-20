@@ -2,8 +2,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE")/../.." && pwd)"
 ID="cloud.eth0.powerguard.pkg"
-V="$(tr -d '[:space:]' < "$ROOT/macos/VERSION" | cut -d- -f1)"
-PKG="$ROOT/macos/build/PowerGuard-macOS-$V.pkg"
+V="$(tr -d '[:space:]' < "$ROOT/VERSION" | cut -d- -f1)"
+PKG="$ROOT/build/PowerGuard-macOS-$V.pkg"
 if [ "$#" -ge 1 ]; then PKG="$1"; fi
 [ "$(uname -s)" = "Darwin" ] || { echo "Run verification on macOS." >&2; exit 1; }
 [ -f "$PKG" ] || { echo "Package not found: $PKG" >&2; exit 1; }

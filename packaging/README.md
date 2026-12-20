@@ -2,10 +2,10 @@
 
 Build and verify on macOS with Xcode command-line tools:
 
-    bash macos/packaging/build-installer.sh
-    bash macos/packaging/verify-package.sh
+    bash packaging/build-installer.sh
+    bash packaging/verify-package.sh
 
-The package is written to macos/build/PowerGuard-macOS-0.1.2.pkg. The engine, control client, and app are universal binaries (x86_64 + arm64).
+The package is written to build/PowerGuard-macOS-0.1.2.pkg. The engine, control client, and app are universal binaries (x86_64 + arm64).
 
 ## Payload
 
