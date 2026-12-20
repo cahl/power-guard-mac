@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$BASH_SOURCE[0]")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$BASH_SOURCE[0]")/.." && pwd)"
 OUT="$ROOT/build"
 SDK="$(xcrun --show-sdk-path)"
 RESOURCE="$(clang -print-resource-dir)/include"

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$BASH_SOURCE[0]")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$BASH_SOURCE[0]")/.." && pwd)"
 OUT="$ROOT/build"
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION" | cut -d- -f1)"
 SDK="$(xcrun --show-sdk-path)"

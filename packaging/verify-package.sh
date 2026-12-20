@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$BASH_SOURCE")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
 ID="cloud.eth0.powerguard.pkg"
 V="$(tr -d '[:space:]' < "$ROOT/VERSION" | cut -d- -f1)"
 PKG="$ROOT/build/PowerGuard-macOS-$V.pkg"

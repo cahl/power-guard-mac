@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${ROOT}/artifacts/macos"
 APP="/Applications/Power Guard.app"
 PKG="${ROOT}/build/PowerGuard-macOS-$(tr -d '[:space:]' < "${ROOT}/VERSION" | cut -d- -f1).pkg"

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$BASH_SOURCE")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
 PACKAGING="$ROOT/packaging"
 OUT="$ROOT/build"
 ID="cloud.eth0.powerguard.pkg"
